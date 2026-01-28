@@ -1,0 +1,7 @@
+{
+  "name": "personal-task-manager",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
