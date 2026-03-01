@@ -1,0 +1,150 @@
+/* Variabel Global - Mode Terang */
+:root {
+  --ion-color-primary: #4e54c8;
+  --ion-color-primary-rgb: 78, 84, 200;
+  --gray-bg: #f4f7f9;
+  --card-bg: white;
+  --text-main: #2d3436;
+  --text-sub: #636e72;
+  --shadow-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Variabel Global - Mode Gelap */
+.dark {
+  --gray-bg: #121212;
+  --card-bg: #1e1e1e;
+  --text-main: #ffffff;
+  --text-sub: #b2bec3;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+.gray-bg {
+  --background: var(--gray-bg);
+  transition: --background 0.3s ease;
+}
+
+/* Header & Searchbar */
+.main-toolbar {
+  --padding-top: 15px;
+  --padding-bottom: 10px;
+}
+
+.custom-searchbar {
+  --border-radius: 12px;
+  --background: rgba(255, 255, 255, 0.2);
+  --color: white;
+  --placeholder-color: rgba(255, 255, 255, 0.7);
+  --icon-color: white;
+  padding-bottom: 15px;
+}
+
+/* Welcome Section */
+.welcome-text {
+  padding: 25px 5px 15px 5px;
+}
+
+.welcome-text h1 {
+  font-weight: 800;
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+  color: var(--text-main); /* Menggunakan variabel */
+}
+
+.welcome-text p {
+  color: var(--text-sub); /* Menggunakan variabel */
+  font-size: 0.95rem;
+}
+
+/* Task Card Style */
+.task-card {
+  margin-bottom: 14px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  background: var(--card-bg);
+}
+
+.task-item-inner {
+  --background: var(--card-bg); /* Menggunakan variabel */
+  --color: var(--text-main);
+  --inner-padding-end: 15px;
+  --min-height: 90px;
+  transition: transform 0.2s ease, --background 0.3s ease;
+}
+
+.task-item-inner:active {
+  transform: scale(0.98);
+}
+
+/* Priority Indicator Line */
+.priority-line {
+  width: 5px;
+  height: 40px;
+  border-radius: 10px;
+  position: absolute;
+  left: 0;
+  z-index: 2;
+}
+
+.priority-line.high { background: var(--ion-color-danger); }
+.priority-line.medium { background: var(--ion-color-warning); }
+.priority-line.low { background: var(--ion-color-success); }
+
+.task-title {
+  font-weight: 700 !important;
+  font-size: 1.1rem !important;
+  color: var(--text-main) !important;
+}
+
+.task-date {
+  font-size: 0.85rem !important;
+  margin-top: 4px;
+  color: var(--text-sub) !important;
+}
+
+.cat-badge {
+  margin-top: 8px;
+  --padding-start: 10px;
+  --padding-end: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  /* Penyesuaian badge di mode gelap */
+  --background: rgba(var(--ion-color-primary-rgb), 0.1);
+  --color: var(--ion-color-primary);
+}
+
+.dark .cat-badge {
+  --background: #333;
+  --color: #ffffff;
+}
+
+.priority-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  --padding-top: 6px;
+  --padding-bottom: 6px;
+  border-radius: 8px;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 80px;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+.empty-state ion-icon {
+  font-size: 80px;
+  margin-bottom: 15px;
+  color: var(--shadow-color); /* Ikon lebih redup di mode gelap */
+}
+
+/* FAB Button */
+.main-fab ion-fab-button {
+  --box-shadow: 0 8px 16px rgba(var(--ion-color-primary-rgb), 0.4);
+}

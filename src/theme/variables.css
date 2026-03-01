@@ -1,2 +1,17 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+/* Selector ini wajib ada agar toggle manual di Home.tsx bekerja */
+.dark {
+    --ion-background-color: #121212;
+    --ion-background-color-rgb: 18,18,18;
+  
+    --ion-text-color: #ffffff;
+    --ion-text-color-rgb: 255,255,255;
+  
+    --ion-color-step-50: #1e1e1e;
+    --ion-color-step-100: #2a2a2a;
+    --ion-color-step-150: #363636;
+    --ion-color-step-200: #414141;
+    
+    /* Membuat card dan item list menjadi gelap */
+    --ion-item-background: #1e1e1e;
+    --ion-card-background: #1e1e1e;
+  }

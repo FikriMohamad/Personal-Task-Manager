@@ -1,0 +1,47 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.13.2'
+        classpath 'com.google.gms:google-services:4.4.4'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+apply from: "variables.gradle"
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    
+    // Workaround for https://github.com/ionic-team/capacitor/issues/7159
+    // Capacitor plugins might use the old 'proguard-android.txt' which is no longer supported in AGP 8+
+    afterEvaluate { project ->
+        if (project.plugins.hasPlugin('com.android.library')) {
+            project.android {
+                buildTypes {
+                    release {
+                        def proguardFiles = project.android.buildTypes.release.proguardFiles
+                        if (proguardFiles.contains('proguard-android.txt')) {
+                            proguardFiles.remove('proguard-android.txt')
+                            proguardFiles.add(getDefaultProguardFile('proguard-android-optimize.txt'))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
